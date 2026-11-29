@@ -1,9 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- ROS Foxy example. Copy locally and enter the approved robot-facing interface. -->
-<CycloneDDS xmlns="https://cdds.io/config">
+<CycloneDDS xmlns="https://cdds.io/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://cdds.io/config https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd">
   <Domain Id="any">
     <General>
-      <NetworkInterfaceAddress>REPLACE_WITH_INTERFACE</NetworkInterfaceAddress>
+      <Interfaces>
+        <NetworkInterface name="eth0" priority="default" multicast="default"/>
+      </Interfaces>
+      <AllowMulticast>spdp</AllowMulticast>
     </General>
+    <Internal>
+      <!-- MinimumSocketReceiveBufferSize>50MB</MinimumSocketReceiveBufferSize -->
+    </Internal>
   </Domain>
 </CycloneDDS>
