@@ -1,31 +1,19 @@
 # Go2 navigation
 
-This module takes Go2 LiDAR odometry and scans through ROS 2 Foxy for mapping, map loading, AMCL localisation, and Nav2 planning and command inspection. See the [operating guide](../docs/operating_guide.md) for the terminal-by-terminal sequence and [architecture](../docs/system_architecture.md) for topic and process boundaries.
+ROS 2 Foxy on Ubuntu 20.04 with CycloneDDS, SLAM Toolbox, Nav2 and PointCloud-to-LaserScan.
 
-| Path | Role |
+| Path | Purpose |
 | --- | --- |
-| `slam/scripts/time_sync_bridge.py` | Sets a single offset from the first correctly framed odometry message. It republishes corrected odometry, raw LaserScan and deskewed cloud timestamps, and publishes matching `odom → base_link` TF. |
-| `slam/config/go2_mapping.yaml` | SLAM Toolbox mapping with `/scan_synced`, `map`, `odom` and `base_link`. |
-| `slam/maps/` | Synthetic example map. Store approved working maps under `navigation/local/maps/`. |
-| `nav2/config/go2_nav2.yaml` | Original Go2 Nav2 parameters. Costmaps use `/scan_synced`, Nav2 uses `/odom_synced`, and AMCL has a legacy `scan_topic: scan`. The operating guide derives a local parameter file for synchronised AMCL. |
-| `nav2/src/nav2_bringup/` | Complete local `nav2_bringup` package overlay from the backup, including the launch files and their assets. Package manifest version 0.4.7. |
-| `../setup/navigation/` | Newly written Foxy shell helper and CycloneDDS example. Robot interface, ROS domain and any discovery settings come from the deployment owner. |
+| `slam/scripts/time_sync_bridge.py` | Synchronises Go2 odometry, scan and cloud stamps. Publishes `odom → base_link`. |
+| `slam/config/go2_mapping.yaml` | Maps from `/scan_synced`. |
+| `slam/maps/` | Synthetic map for map-loading checks. |
+| `nav2/config/go2_nav2.yaml` | Go2 parameters. The runbook shows how to give AMCL the corrected scan. |
+| `nav2/src/nav2_bringup/` | Foxy Nav2 launch overlay, package version 0.4.7. |
 
-## Install and configure
+## Run and test
 
-Use Ubuntu 20.04 with ROS 2 Foxy, CycloneDDS RMW, SLAM Toolbox, Navigation2, RViz, the PointCloud-to-LaserScan converter and `colcon`. Use the existing Go2/Jetson image as the reference environment. The [installation guide](../docs/installation_guide.md#navigation) lists packages and overlay commands. The [operating guide](../docs/operating_guide.md#1-connect-and-configure-ros) covers SSH and DDS. Leave Unitree SDK2 in its own process and environment if the original worker is recovered.
+Connect to the Go2 and use its deployed SDK2, DDS configuration and Python scripts. Run the movement bridge in the ROS environment and the SDK worker in its separate environment. [SSH and run sequence](../docs/operating_guide.md#1-connect-and-configure-ros)
 
-From the checkout root, start the bridge in a configured ROS shell:
+Use the [installation guide](../docs/installation_guide.md#navigation) to rebuild the overlay. For offline checks, install PyYAML and run `python -m unittest discover -s tests/navigation -v` from the checkout root.
 
-```bash
-source setup/navigation/setup_env.sh
-python3 navigation/slam/scripts/time_sync_bridge.py
-```
-
-In additional configured ROS shells, check `/utlidar/robot_odom`, `/odom_synced` and TF before mapping. If `/scan` has no publisher, the operating guide shows how to convert the Go2 point cloud. The [troubleshooting guide](../docs/troubleshooting.md#navigation) covers discovery, TF, timestamps, localisation, lifecycle and controller output.
-
-## Test and understand the movement boundary
-
-From the checkout root run `python -m unittest discover -s tests/navigation -v` with PyYAML installed. The test suite validates Python 3.8 syntax, parameter and model files, and PGM map references. On Foxy, run `ros2 launch nav2_bringup localization_launch.py --show-args` and `ros2 launch nav2_bringup navigation_launch.py --show-args` to check overlay and launch dependencies without starting nodes. Follow the offline operating sequence to exercise the planner and observe `/cmd_vel` with actuators disconnected.
-
-The backup contains no `nav2_movement_bridge.py`, `sdk_remote_worker.py`, `remote_monitor.py` or `amcl_monitor.py`. The bundled Nav2 stack can still generate `/cmd_vel`. Keep it on an isolated graph for controller tests. The [handover](../docs/project_handover.md#navigation-movement-handoff) records the required dry-run, override, watchdog and rearming checks for the recovered implementation. See [known limitations](../docs/known_limitations.md#navigation) for mapping artefacts and AMCL issues.
+On Foxy, use `ros2 launch nav2_bringup localization_launch.py --show-args` and `ros2 launch nav2_bringup navigation_launch.py --show-args` to check the launch dependencies. Test planning and `/cmd_vel` on an isolated graph with actuators disconnected. Follow the [movement checks](../docs/project_handover.md#navigation-movement-handoff) before any supervised motion. [Troubleshooting](../docs/troubleshooting.md#navigation)

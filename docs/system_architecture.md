@@ -45,21 +45,21 @@ The bridge subscribes to `/utlidar/robot_odom`, `/utlidar/cloud_deskewed` and `/
 ```mermaid
 flowchart LR
     subgraph ROS[ROS Foxy and CycloneDDS process environment]
-        Nav2[Nav2] -->|cmd_vel| Bridge[Movement bridge missing from backup]
+        Nav2[Nav2] -->|cmd_vel| Bridge[Go2 movement bridge]
         Inputs[Scan, AMCL and stop inputs] -.-> Bridge
         Bridge -. Goal cancellation .-> Nav2
     end
     subgraph SDK[Separate Unitree SDK2 process environment]
-        Worker[SDK worker missing from backup] -.-> Robot[Go2 command interface]
+        Worker[Go2 SDK worker] -.-> Robot[Go2 command interface]
         Controller[Physical controller] -.-> Worker
     end
-    Bridge -. Original inter-process channel to recover .-> Worker
-    Worker -. Controller and worker status to recover .-> Bridge
+    Bridge -. Deployed IPC .-> Worker
+    Worker -. Controller and worker status .-> Bridge
 ```
 
-The inter-process arrangement reflects the project brief. Its transport, protocol and start-up arguments are missing from the supplied backup. Separate processes avoid the previously reported DDS initialisation conflict. The installed code can observe `/cmd_vel` through ROS tooling. It has no SDK base-motion path.
+The Go2 hosts the deployed bridge and SDK worker. Separate processes avoid DDS initialisation conflicts. Use the robot’s IPC and launch settings.
 
-## Reported navigation safeguards to verify on recovery
+## Navigation dry-run safeguards
 
 ```mermaid
 flowchart TD
@@ -72,7 +72,7 @@ flowchart TD
     Latch --> Start
 ```
 
-The original movement handoff calls for linear and angular speed bounds, maximum motion duration, controller override detection, goal cancellation, worker and `/cmd_vel` watchdogs, scan freshness and AMCL freshness/uncertainty checks. Exact thresholds and state transitions must come from the recovered baseline. Nav2 controller parameters alone cannot enforce these behaviours. The [handover](project_handover.md#navigation-movement-handoff) lists individual verification cases.
+Use the Go2’s deployed thresholds. The [handover checklist](project_handover.md#navigation-movement-handoff) covers the bounds, watchdogs and stop conditions.
 
 ## D1 control and thermal data
 

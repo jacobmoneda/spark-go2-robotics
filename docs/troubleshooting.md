@@ -4,8 +4,8 @@
 
 | Symptom | What to check |
 | --- | --- |
-| No Go2 topics | Check the physical link, `ip -br addr`, `ROS_DOMAIN_ID`, `RMW_IMPLEMENTATION`, `ROS_LOCALHOST_ONLY` and `CYCLONEDDS_URI` in the terminal. Confirm the configured interface and discovery settings with the robot owner. After changing the DDS environment, restart the ROS CLI daemon using `ros2 daemon stop` and `ros2 daemon start`. |
-| DDS initialisation fails when another tool starts | Source Foxy in the ROS-only terminal and use the SDK environment separately. Check which Cyclone DDS version each process loads and which config schema it expects. The supplied interface example is for Foxy ROS. |
+| SSH or ROS discovery fails | Check the [SSH address](operating_guide.md#1-connect-and-configure-ros), interface, `ROS_DOMAIN_ID`, `ROS_LOCALHOST_ONLY` and `CYCLONEDDS_URI`. After changing DDS settings, restart the ROS daemon with `ros2 daemon stop` and `ros2 daemon start`. |
+| DDS initialisation fails | Run ROS and SDK2 in separate environments. Check the DDS version and the robot’s deployed profile. |
 | Raw data exists but corrected topics are empty | Verify `/utlidar/robot_odom` appears with frame `odom` and child frame `base_link`. The bridge waits for one valid odometry sample. Check sensor QoS with `ros2 topic info /utlidar/robot_odom -v` and try `ros2 topic echo /scan_synced --qos-profile sensor_data`. |
 | Converter does not generate a scan | Check the `cloud_in` remap, cloud fields and frame, scan subscriber presence and QoS. Inspect the resulting scan in RViz. Verify any calibrated height, angular and range filters against the robot’s sensor mount. |
 | TF lookup errors or time extrapolation | Check `ros2 run tf2_ros tf2_echo odom base_link` and the LiDAR frame chain. Compare stamps in the raw and corrected streams. Use one odometry TF broadcaster and one `map → odom` broadcaster. Check ROS wall/sim time consistency and restart the timestamp bridge for a replay restart or sensor clock reset. |
@@ -13,7 +13,7 @@
 | Map fails to save or load | Check the map topic and QoS, map server lifecycle state, the YAML `image` path, the colocated PGM and file permissions. Use the synthetic fixture to isolate file issues from LiDAR issues. |
 | AMCL pose is absent, stale or uncertain | Check active lifecycle state, map and corrected scan subscriptions, `map`, `odom`, `base_link` and sensor TF, correct initial pose and covariance. Inspect the particle cloud and alignment. A stationary robot may produce infrequent updates. Keep freshness and uncertainty gates active. |
 | No global path | Check `/compute_path_to_pose`, costmap lifecycle, map QoS, map/goal frame, planner ID `GridBased` and whether the start or goal is in an obstacle or unknown cell. |
-| No or intermittent `/cmd_vel` | Check whether `/navigate_to_pose` is accepted, `controller_server` is active, local costmap and odometry are current, and the path is feasible. Inspect action status and controller logs alongside `/cmd_vel`. The original movement bridge, worker and monitors are missing. |
+| No or intermittent `/cmd_vel` | Check whether `/navigate_to_pose` is accepted, `controller_server` is active, local costmap and odometry are current, and the path is feasible. Inspect action status and controller logs alongside `/cmd_vel`. Use the Go2’s deployed monitors to check the movement bridge and SDK worker. |
 
 ## D1 arm
 

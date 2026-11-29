@@ -1,12 +1,10 @@
 # Installation guide
 
-Install each module on its own target. Start from the repository root except where commands explicitly change directories. Confirm the existing Go2/Jetson image and workspace configuration before installing packages there.
+Reuse the Go2’s installed SDK2, DDS configuration and Python scripts. [Go2 SSH and setup](operating_guide.md#1-connect-and-configure-ros)
 
 ## Navigation
 
-The target is ROS 2 Foxy on Ubuntu 20.04, typically on the Jetson Orin Nano. ROS dependencies include `rclpy`, `builtin_interfaces`, `nav_msgs`, `sensor_msgs`, `geometry_msgs`, `tf2_ros`, `rmw_cyclonedds_cpp`, SLAM Toolbox, Nav2, RViz and `pointcloud_to_laserscan`. The packaged overlay also requires `ament_cmake`, `launch_ros`, `nav2_common` and `navigation2`. Nav2 recovery and waypoint packages must match the Foxy underlay. The TurtleBot3 simulation launchers are retained for overlay completeness and require Gazebo ROS, TurtleBot3 models and packages, and `robot_state_publisher` to run those examples.
-
-On an Ubuntu 20.04 host with the project’s approved Foxy package source already configured, identify available versions before installing missing packages. Foxy reached end of life in 2023, so use the deployment image, a retained package mirror or archived binaries for reproducibility. [ROS 2 Foxy documentation](https://docs.ros.org/en/foxy/) · [Navigation2 Foxy 0.4.7 release](https://github.com/ros2-gbp/navigation2-release#navigation2-foxy---047-1)
+Use the existing Ubuntu 20.04 and ROS 2 Foxy environment where available. On a clean host, install from the project’s approved Foxy package mirror. The TurtleBot3 simulation examples also require Gazebo ROS and TurtleBot3 packages.
 
 ```bash
 sudo apt install python3-colcon-common-extensions ros-foxy-rmw-cyclonedds-cpp \
@@ -27,20 +25,18 @@ ros2 launch nav2_bringup localization_launch.py --show-args
 ros2 launch nav2_bringup navigation_launch.py --show-args
 ```
 
-`ros2 pkg prefix nav2_bringup` should resolve to this overlay. The preserved `package.xml` identifies `0.4.7`. Record installed packages and architectures with `dpkg-query -W 'ros-foxy-*'` from the reference machine, along with the supported LiDAR firmware, interface name and DDS domain. PyYAML is needed only for the repository's offline configuration checks.
+`ros2 pkg prefix nav2_bringup` should resolve to this overlay. Install PyYAML for the offline configuration tests.
 
 ## D1 arm
 
-Use the D1-capable Unitree SDK2 revision from the project’s robot image, Linux toolchain with C++17, CMake, and matching Cyclone DDS C/C++ and Iceoryx libraries. The original CMake assumes SDK headers and libraries under `/usr/local` and Iceoryx headers at `/usr/local/include/iceoryx/v2.0.2`. Generated messages are marked Cyclone DDS 0.10.2. Record the deployed revision and target architecture before provisioning a clean host. The exact ARM SDK revision is missing from the handover inputs. [Unitree SDK2 installation](https://github.com/unitreerobotics/unitree_sdk2#installation) · [Unitree D1 services](https://support.unitree.com/home/zh/developer/D1Arm_services)
-
-Obtain the vendor package or repository checkout authorised for this robot and follow its build and installation instructions. Install or expose the matching SDK to the Linux compiler and linker. Then run:
+Build with C++17, CMake and D1-compatible SDK2, DDS and Iceoryx dependencies. Check the matching headers and libraries on the Go2 before building. [Arm dependencies](../arm_control/README.md#build-and-configure)
 
 ```bash
 cmake -S arm_control -B arm_control/build
 cmake --build arm_control/build --parallel
 ```
 
-Inspect any errors about `unitree/robot/channel`, `dds` or `iceoryx` against the actual include and library locations. A compiler can successfully configure this CMake project before those dependencies are available. Building and linking all targets is the dependency check. See the [arm README](../arm_control/README.md) for paths and execution.
+Build and link all targets to verify the dependencies. [Arm controls](../arm_control/README.md)
 
 ## Thermal processor
 

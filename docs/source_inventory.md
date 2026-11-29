@@ -1,29 +1,17 @@
-# Source inventory and consolidation decisions
+# Source inventory
 
-The three original source directories remain beside this repository. This table records copied and recovered files by group. Files held back remain in their original location or source Git history.
-
-| Original location | Consolidated location or disposition |
+| Source | Disposition |
 | --- | --- |
-| `go2_full_backup/go2_slam_ws/time_sync_bridge.py` and `config/go2_mapping.yaml` | Copied unchanged to `navigation/slam/scripts/` and `navigation/slam/config/`. Both match the `/scan_synced` mapping path. |
-| `go2_full_backup/go2_slam_ws/config/go2_nav2.yaml` | Copied unchanged to `navigation/nav2/config/`. No controller parameters were altered. The runbook derives an ignored AMCL parameter copy with a corrected scan topic. |
-| `go2_full_backup/go2_nav2_ws/src/nav2_bringup/` | Copied the complete ROS package, including all eight launchers, package metadata, CMake, parameter sets, RViz layouts and TurtleBot3 assets. Existing copyright headers are intact. Added the Apache 2.0 license text for the package. |
-| `go2_full_backup/go2_slam_ws/odom_tf_bridge.py`, `time_sync_bridge_v3_backup.py`, `config/go2_mapping_before_sync.yaml` | Historical raw TF, earlier timestamp logic and pre-sync mapper settings. Kept with the original backup. Running the raw TF bridge alongside the active bridge would duplicate the same TF edge. |
-| `go2_full_backup/go2_slam_ws/config/go2_mapping_deskewed.yaml`, `go2_nav2_deskewed.yaml`, `go2_localization.yaml` | Kept with the original backup. The `_deskewed` profiles use `/scan_deskewed_test` and lack the matching converter configuration. `go2_localization.yaml` is SLAM Toolbox pose-graph localisation, separate from the AMCL flow, and contains an old absolute graph path. The active movement baseline and any relaxed movement profile are missing. |
-| Go2 `maps/` and D1 top-level `*.pgm`, `*.yaml` and `slam/` | All 28 map or pose-graph files with matching names also matched by SHA-256. The project maps and graphs stay in the backups because clearance for the site layouts is unconfirmed. Several graph sets are large and some have no matching occupancy pair. The new fictional room map uses a portable image reference. |
-| `D1_arm_recordnreplay/src/` | Copied all eight C++ programs and all eight generated DDS `.cpp` and `.hpp` files unchanged to `arm_control/src/`. Earlier presets are preserved in the original Git history. The commented alternative High pose is preserved in the active source. |
-| `D1_arm_recordnreplay/CMakeLists.txt` | Copied to `arm_control/`. Added `src/msg/PubServoInfo_.cpp` to `multiple_joint_angle_control` because the controller subscribes to that message and its topic-type support is defined there. SDK paths, linked libraries and program behaviour are preserved. |
-| `D1_arm_recordnreplay/build/` | Prior generated Windows cache and compiler detection logs remain in the original. |
-| Thermal `app.py`, `process.py`, `requirements.txt` | Kept at the module root to retain the CLI, sibling imports, and working-directory paths. The processing progress line labels use ASCII so temperature output also works with legacy console encodings. Extraction, rendering and CSV formats are unchanged. |
-| Thermal local Git `f1dd46f:analysis.py` | Recovered byte for byte at `thermal_processing/tools/analysis.py`. The file was deleted in the original working tree. The separate repeatability outputs in the backup support keeping this as an optional tool. |
-| Thermal `inputs/`, `outputs/` and `data/` | Original camera data, pose logs and generated analysis remain in place, including both previously tracked `sample` folders. Neither a Git tracking exception nor the folder name establishes permission to redistribute a capture. `examples/make_demo_capture.py` generates fictional input files. |
-| Thermal `.devcontainer/`, nested project Git metadata, caches and existing READMEs | Original history, caches and project documentation stay in their sources. Current instructions are in module READMEs. The Dev Container was left out because it assumes the old repository root and disabled CORS and XSRF protections on its auto-start server. The local dashboard instructions bind to loopback and use default protections. |
-| `nav2_movement_bridge.py`, `sdk_remote_worker.py`, `remote_monitor.py`, `amcl_monitor.py`, original `setup_env.sh` and `cyclonedds_eth.xml` | Absent from supplied trees and local histories. New ROS setup examples and command-line topic monitoring cover the parts supported by this backup. No worker or robot-actuation substitute was added. |
-| External LiDAR digital twin | Outside the supplied and authorised sources. |
-
-New material consists of the repository and module guides, Foxy shell helper and interface template, sample fixtures, non-actuating checks, Git hygiene and the Nav2 license copy. The source cutoff is the supplied local trees and local Git history. No extra SDK repositories, deployment secrets, remote Git history or site data were imported.
+| Go2 timestamp bridge, `go2_mapping.yaml` and `go2_nav2.yaml` | Copied into `navigation/`. The runbook creates a local AMCL parameter copy for `/scan_synced`. |
+| Nav2 `nav2_bringup` | Preserved as a complete Foxy overlay with launch files, parameters and assets. |
+| Go2 SDK2, deployed DDS config and Python scripts | Available on the Go2. Use its movement bridge, SDK worker, monitors and deployed launch settings. The checkout includes a ROS shell helper and `setup/navigation/cyclonedds_eth.xml` for `eth0`. |
+| Earlier TF and timestamp bridges, pre-sync and deskewed configs, SLAM Toolbox localisation | Remain in the original Go2 backup. SLAM Toolbox localisation uses a pose graph. The runbook uses AMCL with an occupancy map. |
+| Original maps, graph files, camera captures and pose logs | Remain in the backups. The checkout includes a synthetic room and thermal fixture generator. |
+| D1 C++ and DDS message sources | Preserved. CMake links `PubServoInfo_.cpp` into the inspection controller. |
+| Thermal CLI, dashboard and repeatability tool | Preserved at the module root and in `tools/`. The repeatability tool came from thermal commit `f1dd46f`. Console labels use ASCII. |
+| Build output, caches and legacy thermal Dev Container | Kept out of the checkout. |
+| External LiDAR digital twin | Outside the supplied scope. |
 
 ## Licences and confidentiality
 
-The supplied `nav2_bringup/package.xml` declares Apache-2.0. The launch files retain their Intel copyright headers and other notices supplied with the package. See the [bundled licence](../navigation/nav2/src/nav2_bringup/LICENSE) and [upstream Navigation2 0.4.7 licensing guidance](https://github.com/ros-navigation/navigation2/blob/0.4.7/LICENSE). The exact upstream change set underlying this overlay is unrecorded.
-
-The supplied D1 and thermal projects contain no top-level project licence. Generated DDS headers retain their Cyclone DDS provenance. Keep the SDK and related libraries as external dependencies and confirm the relevant vendor terms with the owner. This consolidation assigns no project-wide licence. Before sharing, confirm rights to the project source and any site data through AUT and Spark.
+The Nav2 overlay retains its copyright notices and [Apache 2.0 licence](../navigation/nav2/src/nav2_bringup/LICENSE). The project has no repository-wide licence. Keep Unitree dependencies under their vendor terms and confirm sharing permissions with AUT and Spark.

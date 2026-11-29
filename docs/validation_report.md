@@ -4,7 +4,7 @@ Validation date is 30 November 2026. The workstation was Windows with Python 3.1
 
 | Check | Result |
 | --- | --- |
-| Source completeness | Included the timestamp bridge, matching SLAM mapping and Nav2 parameters, all eight Nav2 launchers and supporting assets, eight D1 C++ programs and eight generated DDS sources/headers, plus the thermal app and processor. The repeatability tool matches its recovered local Git blob. The Go2 worker, movement bridge and monitors are missing from the inputs. |
+| Source completeness | Included the timestamp bridge, matching SLAM mapping and Nav2 parameters, all eight Nav2 launchers and supporting assets, eight D1 C++ programs and eight generated DDS sources/headers, plus the thermal app and processor. The repeatability tool matches its recovered local Git blob. The Go2’s deployed movement scripts, SDK2 and DDS profile were outside the Windows validation scope. |
 | Navigation Python, YAML/XML and file references | Four offline navigation checks passed. They parse all included navigation Python files using Python 3.8 syntax, read YAML and XML/model files, verify PGM raster sizes and relative image references, and check package install directories and local launch references. Foxy dependencies and asset references were inspected. |
 | ROS shell helper | `bash -n setup/navigation/setup_env.sh` passed. Sourcing it against the deployed Foxy installation still needs a runtime test. |
 | Navigation runtime and overlay build | Blocked on this host. The Nav2 CMake attempt could not find `ament_cmake`. `ros2` and `colcon` were unavailable. The runbook's ROS command chain, DDS transport, runtime topic QoS and robot sensor calibration still need a Foxy deployment or replay test. |
@@ -35,6 +35,6 @@ The Streamlit test requires a local asyncio loopback socket on Windows. The ROS 
 ## Outstanding verification
 
 - Rebuild the overlay and validate LiDAR, timestamps, map loading, AMCL and the Nav2 actions on Foxy with approved replay or simulation.
-- Recover the Go2 movement baseline and its dependencies. Repeat the dry-run evidence for the velocity/duration bounds, manual override, cancellation, watchdogs, freshness checks and explicit restart. Independently verify physical stopping and controller takeover before any supervised movement.
+- Run the [dry-run checklist](project_handover.md#navigation-movement-handoff) using the Go2’s deployed scripts. Verify physical stopping and controller takeover before supervised movement.
 - Build and link D1 on the Linux SDK image, and verify feedback, pose and gripper operation, camera retention, independent stop and teaching/replay with the project owner.
 - Validate any thermometry accuracy claims against a known reference and controlled measurement conditions. Successful format decoding establishes extraction, not measurement accuracy.

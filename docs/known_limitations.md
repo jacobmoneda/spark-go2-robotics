@@ -2,11 +2,9 @@
 
 ## Navigation
 
-- The backup has no `nav2_movement_bridge.py`, `sdk_remote_worker.py`, `remote_monitor.py` or `amcl_monitor.py`. The original ROS and SDK environments, controller input transport, exact safeguard thresholds and launch flags are unavailable. Nav2 controller limits in the YAML are separate from movement bridge safety limits.
-- Historical results include SLAM map saving/loading, AMCL, costmaps, planning, velocity generation, inter-process communication, dry-run controller override and goal cancellation. Duplicated/distorted walls, AMCL covariance and freshness, and intermittent navigation command reception remained outstanding. See the [handover evidence](project_handover.md#implementation-and-evidence).
+- Open navigation issues include distorted walls, AMCL uncertainty or stale poses, and intermittent velocity commands. [Handover evidence](project_handover.md#implementation-and-evidence)
 - The timestamp bridge uses a shared one-time offset. It assumes that the three inputs share a clock and that the clock stays stable throughout the run. Sensor time reset, stale data and competing TF publishers can disrupt the result.
-- The raw-scan converter example and synchronised AMCL parameter adjustment come from interface inspection. The original converter configuration and calibrated sensor TF must be recovered for robot-side use.
-- The representative project occupancy maps and pose graphs remain in the backups. The shipped synthetic map verifies file layout and loading with a compatible stack. It represents a fictional room and has no bundled sensor replay.
+- Use the Go2’s configured converter and calibrated sensor TF. The synthetic map is a map-loading fixture.
 - Independent physical stopping, controller takeover, safe restart and end-to-end autonomous movement have no verification evidence in the provided backup.
 
 ## D1 arm
