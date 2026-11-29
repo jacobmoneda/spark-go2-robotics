@@ -4,7 +4,7 @@
 
 ## Install
 
-From this module directory:
+Run the processor and dashboard on the local PC. From this module directory:
 
 ```bash
 python -m venv .venv

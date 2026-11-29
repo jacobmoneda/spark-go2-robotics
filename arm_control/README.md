@@ -17,7 +17,7 @@ The programs initialise Unitree DDS domain `0` without a command-line interface 
 
 ## Execution and keyboard commands
 
-For the approved arm work area, run the feedback-only `get_arm_joint_angle` before using the controller. The following paths assume a Linux single-configuration build and keep CSVs outside source control.
+On the Go2, use `/home/unitree/D1_arm_recordnreplay`. Check feedback with `get_arm_joint_angle` before using the controller. The example below uses the consolidated checkout and keeps CSVs outside source control.
 
 ```bash
 mkdir -p arm_control/runs/inspection

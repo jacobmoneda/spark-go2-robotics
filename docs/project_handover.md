@@ -10,7 +10,7 @@
 
 ## Take over the working environment
 
-Connect using the [Go2 SSH commands](operating_guide.md#1-connect-and-configure-ros). Reuse the robot’s SDK2, DDS profile and deployed Python scripts, including the movement bridge, SDK worker and monitors. Record their actual paths, launch arguments, interface and ROS domain. Use the [installation guide](installation_guide.md) for the Nav2 overlay, D1 build and thermal environment.
+Connect using the [Go2 SSH commands](operating_guide.md#1-connect-and-configure-ros). Keep navigation in `/home/unitree/go2_slam_ws` and arm control in `/home/unitree/D1_arm_recordnreplay`. Reuse the deployed SDK2, DDS profile and Python scripts. Transfer the camera JPGs and the arm’s `pose_log.csv` to the local PC for [thermal processing](../thermal_processing/README.md#process-and-visualise).
 
 ## Navigation movement handoff
 

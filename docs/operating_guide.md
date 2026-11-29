@@ -11,9 +11,9 @@ ssh unitree@172.16.9.203  # wireless
 ssh unitree@192.168.123.18  # wired
 ```
 
-The Go2 already has Unitree SDK2, the deployed DDS configuration and Python scripts. In each ROS shell, use the robot’s existing ROS/DDS setup and `ROS_DOMAIN_ID`. Launch the SDK worker in a separate shell and environment.
+After SSH, run `cd /home/unitree/go2_slam_ws` for navigation. The Go2 already has Unitree SDK2, the deployed DDS configuration and Python scripts. In each ROS shell, use the robot’s existing ROS/DDS setup and `ROS_DOMAIN_ID`. Launch the SDK worker in a separate shell and environment.
 
-If using the checkout’s ROS helper, enter the checkout on the ROS host and run:
+For isolated replay from the consolidated checkout, use its ROS helper:
 
 ```bash
 export REPO="$PWD"
@@ -29,7 +29,7 @@ For isolated replay, disconnect the robot network, use fresh shells, unset `CYCL
 
 ## 2. Start timestamp synchronisation
 
-Use the deployed `time_sync_bridge.py` on the Go2. From the checkout, run:
+On the Go2, run `cd /home/unitree/go2_slam_ws` and `python3 time_sync_bridge.py`. For replay from the consolidated checkout, run:
 
 ```bash
 python3 "$REPO/navigation/slam/scripts/time_sync_bridge.py"
@@ -60,22 +60,28 @@ Stop other `map → odom` broadcasters. Launch mapping and view `/map` in RViz u
 
 ```bash
 ros2 launch slam_toolbox online_async_launch.py \
-  use_sim_time:=false params_file:="$REPO/navigation/slam/config/go2_mapping.yaml"
+  use_sim_time:=false params_file:=/home/unitree/go2_slam_ws/config/go2_mapping.yaml
 ```
+
+For replay from the checkout, use `$REPO/navigation/slam/config/go2_mapping.yaml`.
 
 ## 5. Save an occupancy map
 
 ```bash
-mkdir -p "$REPO/navigation/local/maps"
+mkdir -p /home/unitree/go2_slam_ws/maps
 ros2 run nav2_map_server map_saver_cli -t /map --fmt pgm \
-  -f "$REPO/navigation/local/maps/inspection"
+  -f /home/unitree/go2_slam_ws/maps/inspection
 ```
+
+For replay from the checkout, save under `$REPO/navigation/local/maps/`.
 
 Keep the YAML and PGM together. Use the relative PGM filename in the YAML `image` field. If saving a SLAM Toolbox pose graph too, keep its `.posegraph` and `.data` files together.
 
 ## 6. Select an existing map
 
-Stop SLAM. Choose a map that matches the sensor data. For a file-load check, use `navigation/slam/maps/synthetic_room.yaml`. The following local Nav2 parameter copy points AMCL at the corrected scan.
+Stop SLAM and choose a map that matches the sensor data. On the Go2, use the map in `/home/unitree/go2_slam_ws/maps/` and the deployed Nav2 parameter file. Set `MAP_YAML` and `NAV_PARAMS` in the launch shells.
+
+For replay from the checkout, the local Nav2 parameter copy below points AMCL at the corrected scan. For a file-load check, use `navigation/slam/maps/synthetic_room.yaml`.
 
 ```bash
 export MAP_YAML="$REPO/navigation/local/maps/inspection.yaml"
@@ -110,7 +116,7 @@ Check pose age, alignment and covariance entries 0, 7 and 35 for x, y and yaw. A
 Start Nav2 on the isolated test graph. Check both costmaps in RViz and pick a free goal in the map.
 
 ```bash
-export NAV_PARAMS="$REPO/navigation/local/go2_nav2_synced.yaml"
+# Set NAV_PARAMS to the file selected in step 6 in this shell.
 ros2 launch nav2_bringup navigation_launch.py use_sim_time:=false autostart:=true \
   map_subscribe_transient_local:=true params_file:="$NAV_PARAMS"
 ```
@@ -136,6 +142,6 @@ Pass the dry-run checks and independently validate physical stopping and control
 
 ## D1 and thermal inspection
 
-1. Check camera retention and clearance, then verify D1 feedback. [Hardware](hardware_requirements.md#d1-and-camera-setup) · [Arm controls](../arm_control/README.md#execution-and-keyboard-commands)
+1. On the Go2, use `/home/unitree/D1_arm_recordnreplay`. Check camera retention and clearance, then verify D1 feedback. [Hardware](hardware_requirements.md#d1-and-camera-setup) · [Arm controls](../arm_control/README.md#execution-and-keyboard-commands)
 2. Align the clocks. Start the camera timelapse and use the arm’s `i` sequence to log pose windows.
-3. Copy the original JPGs and `pose_log.csv` into `thermal_processing/inputs/<inspection>/`, preserving image modification times. [Processing](../thermal_processing/README.md#process-and-visualise)
+3. On the local PC, put the original JPGs and the Go2 controller’s `pose_log.csv` in `thermal_processing/inputs/<inspection>/`. Preserve the JPG modification times and process the inspection on the PC. [Processing](../thermal_processing/README.md#process-and-visualise)

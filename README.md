@@ -11,11 +11,11 @@ An infrastructure inspection prototype using a Unitree Go2 Edu, D1 arm and UNI-T
 
 Use the Go2’s installed Unitree SDK2, DDS configuration and Python scripts. Keep the ROS and SDK processes separate. [Operating guide](docs/operating_guide.md#1-connect-and-configure-ros)
 
-| Module | Workflow |
-| --- | --- |
-| [Navigation](navigation/README.md) | Timestamp synchronisation, SLAM, AMCL and Nav2 on ROS 2 Foxy. |
-| [D1 arm](arm_control/README.md) | Position the camera and log Low, Mid and High inspection windows. |
-| [Thermal processing](thermal_processing/README.md) | Extract temperatures from original UTi260E JPGs and match captures to `pose_log.csv`. |
+| Module | Where it runs | Workflow |
+| --- | --- | --- |
+| [Navigation](navigation/README.md) | Go2, `/home/unitree/go2_slam_ws` | Timestamp synchronisation, SLAM, AMCL and Nav2 on ROS 2 Foxy. |
+| [D1 arm](arm_control/README.md) | Go2, `/home/unitree/D1_arm_recordnreplay` | Position the camera and log Low, Mid and High inspection windows. |
+| [Thermal processing](thermal_processing/README.md) | Local PC, `thermal_processing/` | Extract temperatures from original UTi260E JPGs and match captures to `pose_log.csv`. |
 
 ## Quick start
 

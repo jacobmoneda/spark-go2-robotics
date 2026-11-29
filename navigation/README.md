@@ -12,7 +12,7 @@ ROS 2 Foxy on Ubuntu 20.04 with CycloneDDS, SLAM Toolbox, Nav2 and PointCloud-to
 
 ## Run and test
 
-Connect to the Go2 and use its deployed SDK2, DDS configuration and Python scripts. Run the movement bridge in the ROS environment and the SDK worker in its separate environment. [SSH and run sequence](../docs/operating_guide.md#1-connect-and-configure-ros)
+On the Go2, run navigation from `/home/unitree/go2_slam_ws` with the deployed SDK2, DDS configuration and Python scripts. Run the movement bridge in the ROS environment and the SDK worker in its separate environment. [SSH and run sequence](../docs/operating_guide.md#1-connect-and-configure-ros)
 
 Use the [installation guide](../docs/installation_guide.md#navigation) to rebuild the overlay. For offline checks, install PyYAML and run `python -m unittest discover -s tests/navigation -v` from the checkout root.
 
