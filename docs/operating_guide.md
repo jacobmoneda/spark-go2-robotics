@@ -11,9 +11,9 @@ ssh unitree@172.16.9.203  # wireless
 ssh unitree@192.168.123.18  # wired
 ```
 
-The wireless trial used a USB Wi-Fi adapter on the Go2 and the AUT-G1 network. The wired trial used `192.168.123.100/24` on the workstation’s Ethernet interface.
+The wireless setup used the Go2’s USB Wi-Fi adapter on AUT-G1. The wired setup used `192.168.123.100/24` on the workstation’s Ethernet interface.
 
-In each Go2 ROS shell, source the deployed setup. The research RViz session used CycloneDDS, `ROS_DOMAIN_ID=0` and `ROS_LOCALHOST_ONLY=0`.
+Run these setup commands in every SSH terminal you use for ROS. The Go2 RViz setup used CycloneDDS with `ROS_DOMAIN_ID=0` and `ROS_LOCALHOST_ONLY=0`.
 
 ```bash
 cd /home/unitree/go2_slam_ws
@@ -36,7 +36,7 @@ source "$REPO/setup/navigation/setup_env.sh"
 ros2 topic list -t
 ```
 
-Keep the deployed `CYCLONEDDS_URI`. The Go2 RViz trial used `~/unitree_ros2/cyclonedds_ws/src/cyclonedds.xml`.
+Keep the deployed `CYCLONEDDS_URI`. The RViz test on the Go2 used `~/unitree_ros2/cyclonedds_ws/src/cyclonedds.xml`.
 
 For isolated replay, disconnect the robot network, use fresh shells, unset `CYCLONEDDS_URI`, and set `ROS_LOCALHOST_ONLY=1` and a shared test `ROS_DOMAIN_ID`.
 
@@ -64,7 +64,7 @@ Choose the profile that matches the scan pipeline. Run one converter per output 
 | Raw cloud | `/utlidar/cloud_base → /scan → /scan_synced`. The bridge corrects the scan stamp. | `go2_mapping.yaml` and `go2_nav2.yaml` |
 | Corrected deskewed cloud | `/cloud_deskewed_synced → /scan_deskewed_test`. The converter projects into `base_link` after timestamp correction. | `go2_mapping_deskewed.yaml` and `go2_nav2_deskewed.yaml` on the Go2 |
 
-The research notes recorded these converter settings. Check the output frame, timestamps and wall alignment in RViz before mapping.
+These settings were used for the raw and deskewed scan tests on the Go2. Check the output frame, timestamps and wall alignment in RViz before mapping.
 
 ```bash
 # Raw-cloud profile
@@ -110,7 +110,7 @@ Keep the YAML and PGM together. Use the relative PGM filename in the YAML `image
 
 ## 6. Select an existing map
 
-Stop SLAM and choose a map that matches the sensor data. One deskewed AMCL trial used `maps/wireless_test_v2.yaml` and `config/go2_nav2_deskewed.yaml` under `/home/unitree/go2_slam_ws`. Set `MAP_YAML` and `NAV_PARAMS` in each launch shell.
+Stop SLAM and choose a map that matches the sensor data. The deskewed AMCL test used `maps/wireless_test_v2.yaml` and `config/go2_nav2_deskewed.yaml` under `/home/unitree/go2_slam_ws`. Set `MAP_YAML` and `NAV_PARAMS` in each launch shell.
 
 For replay from the checkout, the local Nav2 parameter copy below points AMCL at the corrected scan. For a file-load check, use `navigation/slam/maps/synthetic_room.yaml`.
 
@@ -140,7 +140,7 @@ ros2 topic echo /amcl_pose
 ros2 run tf2_ros tf2_echo map base_link
 ```
 
-Check pose age, alignment and covariance entries 0, 7 and 35 for x, y and yaw. On a stationary test, the research run used `ros2 service call /request_nomotion_update std_srvs/srv/Empty '{}'`. Keep the deployed freshness and uncertainty limits.
+Check pose age, alignment and covariance entries 0, 7 and 35 for x, y and yaw. With the Go2 stationary, request an AMCL update with `ros2 service call /request_nomotion_update std_srvs/srv/Empty '{}'`. Keep the deployed freshness and uncertainty limits.
 
 ## 9. Start Nav2 and test planning
 
@@ -169,7 +169,7 @@ Use the Go2’s deployed movement bridge, SDK worker and monitors in dry run wit
 
 ## 12. Prepare for supervised movement
 
-Pass the dry-run checks and independently validate physical stopping and controller takeover. Keep the deployed motion limits and follow the project owner’s test boundaries.
+Pass the dry-run checks and independently validate physical stopping and controller takeover. Keep the existing motion limits and stick to the agreed test conditions.
 
 ## D1 and thermal inspection
 

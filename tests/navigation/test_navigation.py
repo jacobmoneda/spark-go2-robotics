@@ -28,7 +28,7 @@ class NavigationFilesTest(unittest.TestCase):
             with self.subTest(path=path.name):
                 self.assertIsInstance(yaml.safe_load(path.read_text(encoding="utf-8")), dict)
         for path in (PACKAGE / "package.xml", *PACKAGE.rglob("*.urdf"),
-                     *PACKAGE.rglob("*.model"), ROOT / "setup/navigation/cyclonedds_eth.xml.example"):
+                     *PACKAGE.rglob("*.model"), ROOT / "setup/navigation/cyclonedds_eth.xml"):
             with self.subTest(path=path.name):
                 ET.parse(path)
         self.assertEqual(ET.parse(PACKAGE / "package.xml").findtext("name"), "nav2_bringup")

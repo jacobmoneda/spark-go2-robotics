@@ -19,9 +19,13 @@ Validation date is 30 November 2026. The workstation was Windows with Python 3.1
 
 Prepare an independent venv from the thermal requirements for routine use. The workstation’s shared Python environment had pre-existing NumPy version conflicts with OpenCV and SciPy, which are outside this repository's dependency list. The [installation guide](installation_guide.md) records the versions used in the successful thermal checks.
 
-## Research observations
+## Go2 test results
 
-The project notes (`Research.pdf`, pp. 1 and 3) record the 6 November timed D1 inspection and same-spot repeatability check. They give no numerical repeatability tolerance. The 19 November entry records mapping, relative localisation and map saving. Later notes report path planning and velocity commands, with distorted walls and unreliable localisation still affecting physical navigation. Independent stopping, takeover and end-to-end motion still need verification.
+The 6 November inspection tested the timed D1 sequence and repeated thermal captures at the same location. Repeatability was assessed qualitatively. The 19 November Go2 tests covered mapping, relative localisation and map saving. Later tests demonstrated path planning and velocity commands. Distorted walls and unreliable localisation limited physical navigation. Independent stopping, controller takeover and end-to-end motion still need testing. See the Go2 test log (`Research.pdf`, pp. 1 and 3).
+
+## Final offline check
+
+The final Windows check passed four navigation tests, one arm build layout test and two thermal workflow tests. CMake generated the single D1 controller target. The review also checked 47 local Markdown links and the Bash syntax of 22 handover examples and the setup script. Foxy runtime, the Linux SDK-linked arm build and Go2 hardware tests remain open.
 
 ## Repeatable checks
 
@@ -40,5 +44,5 @@ The Streamlit test requires a local asyncio loopback socket on Windows. The ROS 
 
 - Rebuild the overlay and validate LiDAR, timestamps, map loading, AMCL and the Nav2 actions on Foxy with approved replay or simulation.
 - Run the [dry-run checklist](project_handover.md#navigation-movement-handoff) using the Go2’s deployed scripts. Verify physical stopping and controller takeover before supervised movement.
-- Build and link D1 on the Linux SDK image, and verify feedback, pose and gripper operation, camera retention and independent stop with the project owner.
+- Build and link the D1 controller on the Linux SDK image. In a supervised test, check feedback, poses, gripper operation, camera retention and the independent stop.
 - Validate any thermometry accuracy claims against a known reference and controlled measurement conditions. Successful format decoding establishes extraction, not measurement accuracy.

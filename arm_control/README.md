@@ -4,7 +4,7 @@
 
 ## Build and configure
 
-Use Linux with a C++17 compiler, CMake, the robot-compatible Unitree SDK2, Cyclone DDS C and C++ libraries and the corresponding Iceoryx headers. The supplied CMake uses `/usr/local/include/ddscxx`, `/usr/local/include/iceoryx/v2.0.2`, `/usr/local/include/unitree`, and links `unitree_sdk2`, `ddsc`, `ddscxx`, `pthread` and `rt`. The generated messages report Cyclone DDS 0.10.2. Confirm the deployed SDK revision and ABI with the robot owner. The reported version is that of the generator. See the [installation guide](../docs/installation_guide.md#d1-arm) and [Unitree SDK2 installation instructions](https://github.com/unitreerobotics/unitree_sdk2#installation).
+Use Linux with a C++17 compiler, CMake, the robot-compatible Unitree SDK2, Cyclone DDS C and C++ libraries and the corresponding Iceoryx headers. The CMake file uses `/usr/local/include/ddscxx`, `/usr/local/include/iceoryx/v2.0.2`, `/usr/local/include/unitree`, and links `unitree_sdk2`, `ddsc`, `ddscxx`, `pthread` and `rt`. The generated messages report Cyclone DDS 0.10.2. Check that your build uses the same SDK revision and ABI as the Go2. The DDS version above is the version used to generate the message files. See the [installation guide](../docs/installation_guide.md#d1-arm) and [Unitree SDK2 installation instructions](https://github.com/unitreerobotics/unitree_sdk2#installation).
 
 From the checkout root:
 
@@ -41,9 +41,9 @@ The terminal uses standard input. Enter the key and press Enter. For the individ
 
 The active preset constants in degrees are in [the controller source](src/multiple_joint_angle_control.cpp). The older, horizontal-wrist High pose is a commented alternative. The two timed sequence clocks are the arm host wall clock for `pose_log.csv` and the camera file modification time for image matching. Align the clock and time zone before capture.
 
-## Reported camera reach
+## Camera reach
 
-Approximate inspection heights from the research setup:
+The table shows approximate inspection heights for the tested Go2 and D1 setup.
 
 | Pose | Go2 standing | Go2 sitting |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Approximate inspection heights from the research setup:
 | Mid | 0.88 m | 0.63 m |
 | High | 1.1 m, aiming up to about 1.6 m with a roughly 45° tilt | 0.86 m |
 
-The original D1 showed visible vibration in High. A second D1 was steadier at the same pose in the October comparison. Check the fitted arm and camera at High before using that pose for repeat measurements.
+The first D1 vibrated in the High pose. The second D1 held the same pose more steadily in the October comparison. Check the fitted arm and camera at High before using that pose for repeat measurements.
 
 ## Testing and troubleshooting
 
