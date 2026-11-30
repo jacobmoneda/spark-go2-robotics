@@ -11,7 +11,20 @@ ssh unitree@172.16.9.203  # wireless
 ssh unitree@192.168.123.18  # wired
 ```
 
-After SSH, run `cd /home/unitree/go2_slam_ws` for navigation. The Go2 already has Unitree SDK2, the deployed DDS configuration and Python scripts. In each ROS shell, use the robot’s existing ROS/DDS setup and `ROS_DOMAIN_ID`. Launch the SDK worker in a separate shell and environment.
+The wireless trial used a USB Wi-Fi adapter on the Go2 and the AUT-G1 network. The wired trial used `192.168.123.100/24` on the workstation’s Ethernet interface.
+
+In each Go2 ROS shell, source the deployed setup. The research RViz session used CycloneDDS, `ROS_DOMAIN_ID=0` and `ROS_LOCALHOST_ONLY=0`.
+
+```bash
+cd /home/unitree/go2_slam_ws
+source /opt/ros/foxy/setup.bash
+source ./setup_env.sh
+# For AMCL and Nav2:
+source /home/unitree/go2_nav2_ws/install/setup.bash
+ros2 pkg prefix nav2_bringup
+```
+
+Keep the SDK worker in its separate environment.
 
 For isolated replay from the consolidated checkout, use its ROS helper:
 
@@ -23,7 +36,7 @@ source "$REPO/setup/navigation/setup_env.sh"
 ros2 topic list -t
 ```
 
-Set `CYCLONEDDS_URI` to the deployed DDS profile if the robot’s setup script has not set it. The checkout also includes `setup/navigation/cyclonedds_eth.xml` for `eth0`. Match the profile to the Go2’s DDS interface. The connection used for SSH is a separate choice.
+Keep the deployed `CYCLONEDDS_URI`. The Go2 RViz trial used `~/unitree_ros2/cyclonedds_ws/src/cyclonedds.xml`.
 
 For isolated replay, disconnect the robot network, use fresh shells, unset `CYCLONEDDS_URI`, and set `ROS_LOCALHOST_ONLY=1` and a shared test `ROS_DOMAIN_ID`.
 
@@ -44,15 +57,33 @@ ros2 run tf2_ros tf2_echo odom base_link
 
 ## 3. Provide LaserScan input
 
-Use an existing raw `/scan`. If needed, run the Go2’s converter configuration. For replay, this example converts the raw cloud so the bridge corrects its timestamps once. [Converter parameters](https://github.com/ros-perception/pointcloud_to_laserscan/tree/2.0.1)
+Choose the profile that matches the scan pipeline. Run one converter per output topic.
+
+| Profile | Scan path | Configuration |
+| --- | --- | --- |
+| Raw cloud | `/utlidar/cloud_base → /scan → /scan_synced`. The bridge corrects the scan stamp. | `go2_mapping.yaml` and `go2_nav2.yaml` |
+| Corrected deskewed cloud | `/cloud_deskewed_synced → /scan_deskewed_test`. The converter projects into `base_link` after timestamp correction. | `go2_mapping_deskewed.yaml` and `go2_nav2_deskewed.yaml` on the Go2 |
+
+The research notes recorded these converter settings. Check the output frame, timestamps and wall alignment in RViz before mapping.
 
 ```bash
+# Raw-cloud profile
 ros2 run pointcloud_to_laserscan pointcloud_to_laserscan_node --ros-args \
-  -r cloud_in:=/utlidar/cloud_deskewed -r scan:=/scan
-ros2 topic echo /scan_synced --qos-profile sensor_data
+  -r cloud_in:=/utlidar/cloud_base -r scan:=/scan \
+  -p min_height:=-0.25 -p max_height:=0.50 \
+  -p angle_min:=-3.14159 -p angle_max:=3.14159 -p angle_increment:=0.0349 \
+  -p range_min:=0.35 -p range_max:=8.0
 ```
 
-Run the observer in a second shell. Check scan stamps, frame, sensor TF and wall alignment in RViz.
+```bash
+# Deskewed test profile
+ros2 run pointcloud_to_laserscan pointcloud_to_laserscan_node --ros-args \
+  -r cloud_in:=/cloud_deskewed_synced -r scan:=/scan_deskewed_test \
+  -p target_frame:=base_link -p transform_tolerance:=0.05 \
+  -p min_height:=-0.10 -p max_height:=0.35 \
+  -p angle_min:=-3.14159 -p angle_max:=3.14159 -p angle_increment:=0.01745 \
+  -p range_min:=0.20 -p range_max:=10.0
+```
 
 ## 4. Perform SLAM mapping
 
@@ -63,7 +94,7 @@ ros2 launch slam_toolbox online_async_launch.py \
   use_sim_time:=false params_file:=/home/unitree/go2_slam_ws/config/go2_mapping.yaml
 ```
 
-For replay from the checkout, use `$REPO/navigation/slam/config/go2_mapping.yaml`.
+For `/scan_deskewed_test`, select the Go2’s `config/go2_mapping_deskewed.yaml`. For checkout replay with `/scan_synced`, use `$REPO/navigation/slam/config/go2_mapping.yaml`.
 
 ## 5. Save an occupancy map
 
@@ -79,7 +110,7 @@ Keep the YAML and PGM together. Use the relative PGM filename in the YAML `image
 
 ## 6. Select an existing map
 
-Stop SLAM and choose a map that matches the sensor data. On the Go2, use the map in `/home/unitree/go2_slam_ws/maps/` and the deployed Nav2 parameter file. Set `MAP_YAML` and `NAV_PARAMS` in the launch shells.
+Stop SLAM and choose a map that matches the sensor data. One deskewed AMCL trial used `maps/wireless_test_v2.yaml` and `config/go2_nav2_deskewed.yaml` under `/home/unitree/go2_slam_ws`. Set `MAP_YAML` and `NAV_PARAMS` in each launch shell.
 
 For replay from the checkout, the local Nav2 parameter copy below points AMCL at the corrected scan. For a file-load check, use `navigation/slam/maps/synthetic_room.yaml`.
 
@@ -98,7 +129,7 @@ ros2 launch nav2_bringup localization_launch.py use_sim_time:=false autostart:=t
   map:="$MAP_YAML" params_file:="$NAV_PARAMS"
 ```
 
-Check that `/map_server` and `/amcl` are active. View `/map` in RViz.
+Check that `/map_server` and `/amcl` are active. View `/map` in RViz. Check `ros2 param get /amcl scan_topic` and the TF for `base_frame_id`. The saved deskewed YAML points its costmaps at `/scan_deskewed_test`, while its AMCL scan setting is `scan`. Confirm the deployed AMCL subscription or use a local parameter copy with the corrected topic.
 
 ## 8. Initialise and monitor localisation
 
@@ -109,7 +140,7 @@ ros2 topic echo /amcl_pose
 ros2 run tf2_ros tf2_echo map base_link
 ```
 
-Check pose age, alignment and covariance entries 0, 7 and 35 for x, y and yaw. Apply the deployed freshness and uncertainty limits.
+Check pose age, alignment and covariance entries 0, 7 and 35 for x, y and yaw. On a stationary test, the research run used `ros2 service call /request_nomotion_update std_srvs/srv/Empty '{}'`. Keep the deployed freshness and uncertainty limits.
 
 ## 9. Start Nav2 and test planning
 
@@ -130,7 +161,7 @@ ros2 action send_goal /compute_path_to_pose nav2_msgs/action/ComputePathToPose \
 
 ## 10. Test non-actuating Nav2 commands
 
-With the robot command path still disconnected, run `ros2 topic info /cmd_vel -v` and `ros2 topic echo /cmd_vel`. In RViz, send a **Nav2 Goal** on the isolated graph and watch for controller output.
+Keep the robot command path disconnected. The Go2’s `config/nav2_dry_run.launch.py` was used to remap `/cmd_vel` to `/nav2_test_vel`. Check publishers and subscribers with `ros2 topic info /nav2_test_vel -v`. With the standard checkout launch on isolated replay, inspect `/cmd_vel`. Send a **Nav2 Goal** on the isolated graph and observe the active command topic.
 
 ## 11. Verify override and cancellation
 
@@ -143,5 +174,5 @@ Pass the dry-run checks and independently validate physical stopping and control
 ## D1 and thermal inspection
 
 1. On the Go2, use `/home/unitree/D1_arm_recordnreplay`. Check camera retention and clearance, then verify D1 feedback. [Hardware](hardware_requirements.md#d1-and-camera-setup) · [Arm controls](../arm_control/README.md#execution-and-keyboard-commands)
-2. Align the clocks. Start the camera timelapse and use the arm’s `i` sequence to log pose windows.
+2. Align the clocks. Start the UTi260E’s onboard timelapse at 10 seconds and run the arm’s `i` sequence. Its 20-second pose holds typically yield about two frames per pose. Check the count before leaving the inspection point.
 3. On the local PC, put the original JPGs and the Go2 controller’s `pose_log.csv` in `thermal_processing/inputs/<inspection>/`. Preserve the JPG modification times and process the inspection on the PC. [Processing](../thermal_processing/README.md#process-and-visualise)

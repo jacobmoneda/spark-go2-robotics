@@ -4,7 +4,7 @@ Reuse the Go2’s installed SDK2, DDS configuration and Python scripts. [Go2 SSH
 
 ## Navigation
 
-Use the existing Ubuntu 20.04 and ROS 2 Foxy environment where available. On a clean host, install from the project’s approved Foxy package mirror. The TurtleBot3 simulation examples also require Gazebo ROS and TurtleBot3 packages.
+Use the existing Ubuntu 20.04 and ROS 2 Foxy environment. The 26 November shell log found `slam_toolbox`, `pointcloud_to_laserscan` and `nav2_map_server` under `/opt/ros/foxy`. Source the Go2’s `/home/unitree/go2_nav2_ws/install/setup.bash` overlay before checking `nav2_bringup`. On a clean host, install from the project’s approved Foxy package mirror. The TurtleBot3 simulation examples also require Gazebo ROS and TurtleBot3 packages.
 
 ```bash
 sudo apt install python3-colcon-common-extensions ros-foxy-rmw-cyclonedds-cpp \

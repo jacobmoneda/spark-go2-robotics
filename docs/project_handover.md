@@ -5,8 +5,8 @@
 | Component | Status |
 | --- | --- |
 | Navigation | Prior demonstrations covered mapping, map loading, AMCL, costmaps, planning, velocity commands, dry-run override and goal cancellation. Physical stopping, takeover and end-to-end motion remain unverified in this handover. |
-| D1 arm | Keyboard control, camera hold, Low/Mid/High pose logs and teaching/replay are included. The Linux SDK-linked build and loaded-arm operation still need validation. |
-| Thermal | The CLI, dashboard and repeatability tool passed offline checks. [Validation report](validation_report.md) |
+| D1 arm | The 6 November notes record a timed inspection test. A second D1 was steadier at High in the October comparison. Confirm stability with the current camera mount and load. |
+| Thermal | The 6 November notes report consistent repeated captures at one spot. The CLI, dashboard and repeatability tool also passed offline checks. [Validation report](validation_report.md) |
 
 ## Take over the working environment
 

@@ -19,6 +19,10 @@ Validation date is 30 November 2026. The workstation was Windows with Python 3.1
 
 Prepare an independent venv from the thermal requirements for routine use. The workstation’s shared Python environment had pre-existing NumPy version conflicts with OpenCV and SciPy, which are outside this repository's dependency list. The [installation guide](installation_guide.md) records the versions used in the successful thermal checks.
 
+## Research observations
+
+The project notes (`Research.pdf`, pp. 1 and 3) record the 6 November timed D1 inspection and same-spot repeatability check. They give no numerical repeatability tolerance. The 19 November entry records mapping, relative localisation and map saving. Later notes report path planning and velocity commands, with distorted walls and unreliable localisation still affecting physical navigation. Independent stopping, takeover and end-to-end motion still need verification.
+
 ## Repeatable checks
 
 From the repository root, with Python dependencies installed for the relevant check:

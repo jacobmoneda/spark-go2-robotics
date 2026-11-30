@@ -16,9 +16,9 @@ On Windows use `.venv\Scripts\Activate.ps1`. The primary dependencies are NumPy,
 
 ## Acquire and prepare data
 
-1. Capture original radiometric JPGs on the camera or use the camera’s timelapse mode. Copy the originals from its storage while preserving their file modification times. Avoid exporting a screenshot or re-encoding the files.
+1. Capture original radiometric JPGs. For a timed D1 inspection, use the camera’s onboard 10-second timelapse. Start it on the camera, then run the arm sequence. The 20-second pose holds typically yield about two frames per pose. Copy originals to the local PC over USB or Wi-Fi, preserving modification times.
 2. Put each run in `inputs/<inspection>/` under this module. Supported extensions are `.jpg` and `.jpeg`. Folder processing reads immediate image files and skips nested directories.
-3. For timestamp assignment, copy the corresponding D1 `pose_log.csv` to the same input folder. The format is `timestamp,event,pose` with matched `START` and `END` rows for `LOW`, `MID` and `HIGH`. Timestamps use `YYYY-MM-DD HH:MM:SS`, with no zone. Use a common local time zone and check the camera clock against the arm host. The processor uses file modification time. It can infer poses from filenames such as `LOW_00132E.jpg` when timestamps cannot assign a pose. A frame can remain `UNKNOWN`.
+3. For timestamp assignment, copy the corresponding D1 `pose_log.csv` to the same input folder. The format is `timestamp,event,pose` with matched `START` and `END` rows for `LOW`, `MID` and `HIGH`. Timestamps use `YYYY-MM-DD HH:MM:SS`, with no zone. Use a common local time zone and check the camera clock against the arm host. The processor uses file modification time. One log can cover several inspection runs if each frame falls inside the intended pose window. It can infer poses from filenames such as `LOW_00132E.jpg` when timestamps cannot assign a pose. A frame can remain `UNKNOWN`.
 
 ## Process and visualise
 

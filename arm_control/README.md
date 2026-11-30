@@ -43,6 +43,18 @@ The terminal uses standard input. Enter the key and press Enter. For the individ
 
 The active preset constants in degrees are in [the controller source](src/multiple_joint_angle_control.cpp). The older, horizontal-wrist High pose is a commented alternative. The two timed sequence clocks are the arm host wall clock for `pose_log.csv` and the camera file modification time for image matching. Align the clock and time zone before capture.
 
+## Reported camera reach
+
+Approximate inspection heights from the research setup:
+
+| Pose | Go2 standing | Go2 sitting |
+| --- | --- | --- |
+| Low | 0.68 m | 0.43 m |
+| Mid | 0.88 m | 0.63 m |
+| High | 1.1 m, aiming up to about 1.6 m with a roughly 45° tilt | 0.86 m |
+
+The original D1 showed visible vibration in High. A second D1 was steadier at the same pose in the October comparison. Check the fitted arm and camera at High before using that pose for repeat measurements.
+
 ## Teaching and replay
 
 Use separate terminals in the same `arm_control/runs/inspection` directory for the included programs. Support the arm and follow the site-approved procedure before `../../build/joint_disable_control` releases torque for hand-guided teaching. `../../build/record_joint_angles` writes headerless rows of seven feedback values to `recorded_angles.csv`, overwriting an existing file of that name. Use Ctrl+C to stop recording. Review the trajectory, workspace clearance, and load before `../../build/joint_enable_control` and then `../../build/replay_joint_angles`. Replay commands the file in order with 100 ms between frames. The recorder follows the feedback message rate.
