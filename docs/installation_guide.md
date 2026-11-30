@@ -36,7 +36,7 @@ cmake -S arm_control -B arm_control/build
 cmake --build arm_control/build --parallel
 ```
 
-Build and link all targets to verify the dependencies. [Arm controls](../arm_control/README.md)
+Build and link the inspection controller to verify the dependencies. [Arm controls](../arm_control/README.md)
 
 ## Thermal processor
 

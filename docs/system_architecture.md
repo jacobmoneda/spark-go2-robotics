@@ -81,10 +81,6 @@ flowchart LR
     Keys[Keyboard] --> Controller[D1 C++ controller]
     Controller -->|rt/arm_Command| Arm[Unitree D1]
     Arm -->|current_servo_angle| Controller
-    Arm --> Recorder[Joint recorder]
-    Recorder --> CSV[recorded_angles.csv]
-    CSV --> Replay[Joint replay]
-    Replay -->|rt/arm_Command| Arm
     Controller --> Log[pose_log.csv]
 ```
 

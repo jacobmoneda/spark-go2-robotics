@@ -12,7 +12,6 @@
 - The original D1 vibrated at High in the research trial. A second D1 was steadier. Check repeatability with the fitted arm, camera and load.
 - The controller caches feedback without a freshness watchdog. Its command loop is blocked during pose waits and the timed sequence, so keyboard hold, torque disable and quit may be delayed. Quitting only exits the process. Torque disable releases load support. The feedback callback writes the readiness flag under a mutex while `WaitForPose` reads that flag outside the mutex. Review that race before increasing the operational scope.
 - `WaitForPose` times out, and the timed sequence can continue and log an acquisition interval. A logged label needs corroboration from feedback and the images.
-- Replay uses fixed 100 ms spacing and consumes joint values rather than timestamps. It has no listed collision planning, trajectory certification or online stop gate. The teaching recorder’s rate comes from incoming feedback.
 - Runtime DDS compatibility, firmware support, stop procedures and camera retention need verification on the intended Linux deployment and hardware. The command-line interface does not choose a network adapter.
 
 ## Thermal

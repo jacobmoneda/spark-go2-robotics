@@ -1,6 +1,6 @@
 # Unitree D1 arm control
 
-The D1 positions the thermal camera at repeatable inspection heights. `multiple_joint_angle_control` is the inspection controller supported by the local source history. It reads DDS servo feedback and publishes angle and torque commands through Unitree SDK2. Low-level command demos and the teaching tools are separate executables. `pose_log.csv` links the inspection sequence to thermal frames by timestamp.
+`multiple_joint_angle_control` positions the thermal camera at repeatable inspection heights. It reads DDS servo feedback, publishes angle and torque commands through Unitree SDK2 and writes `pose_log.csv` for thermal frame matching. The earlier utilities and teaching tools remain in Git history.
 
 ## Build and configure
 
@@ -13,17 +13,15 @@ cmake -S arm_control -B arm_control/build
 cmake --build arm_control/build --parallel
 ```
 
-The programs initialise Unitree DDS domain `0` without a command-line interface selector. Check the robot-facing network against the deployment record. Use separate SDK and ROS shells. In the SDK shell, verify the domain, DDS library paths and D1 power and connection before operations. The [hardware guide](../docs/hardware_requirements.md#d1-and-camera-setup) covers mounting and clearance.
+The controller initialises Unitree DDS domain `0` without a command-line interface selector. Check the robot-facing network against the deployment record. Use separate SDK and ROS shells. In the SDK shell, verify the domain, DDS library paths and D1 power and connection before operations. The [hardware guide](../docs/hardware_requirements.md#d1-and-camera-setup) covers mounting and clearance.
 
 ## Execution and keyboard commands
 
-On the Go2, use `/home/unitree/D1_arm_recordnreplay`. Check feedback with `get_arm_joint_angle` before using the controller. The example below uses the consolidated checkout and keeps CSVs outside source control.
+On the Go2, use the existing deployment in `/home/unitree/D1_arm_recordnreplay`. In the consolidated checkout, run the following after building on Linux. Press `p` first to check joint feedback.
 
 ```bash
 mkdir -p arm_control/runs/inspection
 cd arm_control/runs/inspection
-../../build/get_arm_joint_angle
-# Exit the monitor before launching the command-capable controller.
 ../../build/multiple_joint_angle_control
 ```
 
@@ -55,14 +53,8 @@ Approximate inspection heights from the research setup:
 
 The original D1 showed visible vibration in High. A second D1 was steadier at the same pose in the October comparison. Check the fitted arm and camera at High before using that pose for repeat measurements.
 
-## Teaching and replay
-
-Use separate terminals in the same `arm_control/runs/inspection` directory for the included programs. Support the arm and follow the site-approved procedure before `../../build/joint_disable_control` releases torque for hand-guided teaching. `../../build/record_joint_angles` writes headerless rows of seven feedback values to `recorded_angles.csv`, overwriting an existing file of that name. Use Ctrl+C to stop recording. Review the trajectory, workspace clearance, and load before `../../build/joint_enable_control` and then `../../build/replay_joint_angles`. Replay commands the file in order with 100 ms between frames. The recorder follows the feedback message rate.
-
-`joint_angle_control` and `arm_zero_control` are retained low-level demos with fixed command values. Keep them out of the normal inspection workflow. The protected [operating procedure](../docs/operating_guide.md#d1-and-thermal-inspection) applies to all command executables.
-
 ## Testing and troubleshooting
 
-Run `python -m unittest discover -s tests/arm_control -v` from the root for target, source and generated DDS object checks. Build the SDK-linked targets on the deployment Linux image before testing feedback. If there are undefined references to generated DDS types, confirm that the appropriate `src/msg/*.cpp` is linked and that the DDS headers match the linked library. See [troubleshooting](../docs/troubleshooting.md#d1-arm) and [known limitations](../docs/known_limitations.md#d1-arm).
+Run `python -m unittest discover -s tests/arm_control -v` from the root for target, source and generated DDS object checks. Build the controller on the deployment Linux image before testing feedback. If there are undefined references to generated DDS types, confirm that the appropriate `src/msg/*.cpp` is linked and that the DDS headers match the linked library. See [troubleshooting](../docs/troubleshooting.md#d1-arm) and [known limitations](../docs/known_limitations.md#d1-arm).
 
 The console hold and torque controls require the command loop to be responsive. During pose waits and the timed sequence the loop is blocked. Arrange an independent stop method and keep the arm supported when torque is disabled. The current implementation can log an interval after the pose timed out, so review console feedback and the capture before relying on the label.

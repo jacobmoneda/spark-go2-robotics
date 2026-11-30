@@ -7,7 +7,7 @@
 | Go2 SDK2, deployed DDS config and Python scripts | Available on the Go2. Use its movement bridge, SDK worker, monitors and deployed launch settings. The checkout includes a ROS shell helper and `setup/navigation/cyclonedds_eth.xml` for `eth0`. |
 | Earlier TF and timestamp bridges, pre-sync and deskewed configs, SLAM Toolbox localisation | Remain in the original Go2 backup. SLAM Toolbox localisation uses a pose graph. The runbook uses AMCL with an occupancy map. |
 | Original maps, graph files, camera captures and pose logs | Remain in the backups. The checkout includes a synthetic room and thermal fixture generator. |
-| D1 C++ and DDS message sources | Preserved. CMake links `PubServoInfo_.cpp` into the inspection controller. |
+| D1 C++ and DDS message sources | The checkout builds `multiple_joint_angle_control` with `ArmString_` and `PubServoInfo_`. Earlier demos, teaching tools and their unused message types remain in commit `46b5d80` and the original backup. |
 | Thermal CLI, dashboard and repeatability tool | Preserved at the module root and in `tools/`. The repeatability tool came from thermal commit `f1dd46f`. Console labels use ASCII. |
 | Build output, caches and legacy thermal Dev Container | Kept out of the checkout. |
 | External LiDAR digital twin | Outside the supplied scope. |

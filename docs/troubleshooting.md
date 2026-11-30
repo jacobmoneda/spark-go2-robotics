@@ -18,9 +18,8 @@
 ## D1 arm
 
 - If DDS or Unitree headers are missing, match the SDK and Iceoryx installation to the paths in `arm_control/CMakeLists.txt`. Check the SDK’s architecture and C++ ABI, library search path, and the corresponding C and C++ DDS libraries before diagnosing source failures.
-- If feedback is empty, check the power/data connection, the DDS interface, domain `0` and `current_servo_angle`. Use `get_arm_joint_angle` for feedback inspection. The controller’s movement and gripper commands rely on that stream.
+- If feedback is empty, check the power/data connection, the DDS interface, domain `0` and `current_servo_angle`. Use `p` in the inspection controller to check feedback before sending position or gripper commands.
 - If a pose times out, check feedback, joint clearance, target feasibility and camera mounting. Treat any logged capture interval for the timed-out pose as suspect.
-- If replay appears empty, check `recorded_angles.csv` in the working directory, its seven values per row and whether recording completed. Recordings are overwritten by the next `record_joint_angles` session in that directory.
 
 ## Thermal
 
