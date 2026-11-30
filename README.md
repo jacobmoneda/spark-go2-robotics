@@ -2,7 +2,7 @@
 
 An infrastructure inspection prototype using a Unitree Go2 Edu, D1 arm and UNI-T UTi260E thermal camera.
 
-Start with the [project handover](docs/project_handover.md) for the work completed, test results and outstanding checks.
+Start with the [project handover](docs/project_handover.md) for the results so far and what still needs testing.
 
 ## Connect to the Go2
 

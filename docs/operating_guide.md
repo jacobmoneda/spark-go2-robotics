@@ -161,15 +161,15 @@ ros2 action send_goal /compute_path_to_pose nav2_msgs/action/ComputePathToPose \
 
 ## 10. Test non-actuating Nav2 commands
 
-Keep the robot command path disconnected. The Go2’s `config/nav2_dry_run.launch.py` was used to remap `/cmd_vel` to `/nav2_test_vel`. Check publishers and subscribers with `ros2 topic info /nav2_test_vel -v`. With the standard checkout launch on isolated replay, inspect `/cmd_vel`. Send a **Nav2 Goal** on the isolated graph and observe the active command topic.
+Keep the robot command path disconnected. On the Go2, `config/nav2_dry_run.launch.py` remaps `/cmd_vel` to `/nav2_test_vel`. Run `ros2 topic info /nav2_test_vel -v` to see which nodes send and receive commands. On an isolated replay with the standard checkout launch, check `/cmd_vel`. Send a **Nav2 Goal** on the isolated graph and observe the active command topic.
 
 ## 11. Verify override and cancellation
 
-Use the Go2’s deployed movement bridge, SDK worker and monitors in dry run with motion independently inhibited. Verify that controller override stops command forwarding, cancels the Nav2 goal and requires an explicit restart. [Dry-run checks](project_handover.md#navigation-movement-handoff)
+Run the Go2’s movement bridge, SDK worker and monitors in dry run. Physically prevent the robot from moving. Verify that controller override stops command forwarding, cancels the Nav2 goal and requires an explicit restart. [Dry-run checks](project_handover.md#navigation-movement-handoff)
 
 ## 12. Prepare for supervised movement
 
-Pass the dry-run checks and independently validate physical stopping and controller takeover. Keep the existing motion limits and stick to the agreed test conditions.
+Complete the dry-run checks, then test the independent physical stop and confirm that the controller can take over. Keep the existing motion limits and stick to the agreed test conditions.
 
 ## D1 and thermal inspection
 
