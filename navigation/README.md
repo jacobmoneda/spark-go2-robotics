@@ -16,4 +16,4 @@ On the Go2, run navigation from `/home/unitree/go2_slam_ws` with the deployed SD
 
 Use the [installation guide](../docs/installation_guide.md#navigation) to rebuild the overlay. For offline checks, install PyYAML and run `python -m unittest discover -s tests/navigation -v` from the checkout root.
 
-On Foxy, use `ros2 launch nav2_bringup localization_launch.py --show-args` and `ros2 launch nav2_bringup navigation_launch.py --show-args` to check the launch dependencies. Test planning and `/cmd_vel` on an isolated graph with actuators disconnected. Follow the [movement checks](../docs/project_handover.md#navigation-movement-handoff) before any supervised motion. [Troubleshooting](../docs/troubleshooting.md#navigation)
+On Foxy, use `ros2 launch nav2_bringup localization_launch.py --show-args` and `ros2 launch nav2_bringup navigation_launch.py --show-args` to check the launch dependencies. Test planning and `/cmd_vel` on an isolated graph with actuators disconnected. Follow the [movement checks](../docs/project_handover.md#navigation-movement-handoff) before any supervised motion.

@@ -55,6 +55,6 @@ The first D1 vibrated in the High pose. The second D1 held the same pose more st
 
 ## Testing and troubleshooting
 
-Run `python -m unittest discover -s tests/arm_control -v` from the root for target, source and generated DDS object checks. Build the controller on the deployment Linux image before testing feedback. If there are undefined references to generated DDS types, confirm that the appropriate `src/msg/*.cpp` is linked and that the DDS headers match the linked library. See [troubleshooting](../docs/troubleshooting.md#d1-arm) and [known limitations](../docs/known_limitations.md#d1-arm).
+Run `python -m unittest discover -s tests/arm_control -v` from the root for target, source and generated DDS object checks. Build the controller on the deployment Linux image before testing feedback. If there are undefined references to generated DDS types, confirm that the appropriate `src/msg/*.cpp` is linked and that the DDS headers match the linked library. See [known limitations](../docs/known_limitations.md#d1-arm).
 
 The console hold and torque controls require the command loop to be responsive. During pose waits and the timed sequence the loop is blocked. Arrange an independent stop method and keep the arm supported when torque is disabled. The current implementation can log an interval after the pose timed out, so review console feedback and the capture before relying on the label.

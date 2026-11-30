@@ -6,7 +6,7 @@
 | --- | --- |
 | Navigation | Go2 tests covered mapping, loading a saved map, AMCL, costmaps, path planning and velocity commands. Dry-run tests covered controller override and goal cancellation. Physical stopping, controller takeover and end-to-end motion still need verification. |
 | D1 arm | The timed inspection ran on 6 November. In the October comparison, the second D1 held the High pose more steadily. Confirm stability with the current camera mount and load. |
-| Thermal | Repeated captures at the same spot gave consistent results on 6 November. The CLI, dashboard and repeatability tool also passed offline checks. [Validation report](validation_report.md) |
+| Thermal | Repeated captures at the same spot gave consistent results on 6 November. The CLI, dashboard and repeatability tool also passed offline checks. |
 
 ## Deployment setup
 

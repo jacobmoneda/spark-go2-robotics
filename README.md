@@ -26,5 +26,4 @@ Run the [thermal demo](thermal_processing/README.md#process-and-visualise) with 
 ## Handover references
 
 - [Architecture](docs/system_architecture.md) and [hardware](docs/hardware_requirements.md)
-- [Troubleshooting](docs/troubleshooting.md) and [known limitations](docs/known_limitations.md)
-- [Validation report](docs/validation_report.md) and [source inventory](docs/source_inventory.md)
+- [Known limitations](docs/known_limitations.md)

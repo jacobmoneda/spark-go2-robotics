@@ -46,4 +46,4 @@ The published thermal matrix comes from the original camera's embedded payload. 
 
 ## Test and troubleshoot
 
-With the dependencies installed, run `python -m unittest discover -s tests/thermal_processing -v` from the checkout root. It uses synthetic payloads and tests temperature CSVs, pose matching, the dashboard processing path and repeatability outputs. Inspect per-frame `status` and `error` fields when a directory run finishes. A folder command can finish even if individual images failed. If extraction or pose matching fails, see the [troubleshooting guide](../docs/troubleshooting.md#thermal).
+With the dependencies installed, run `python -m unittest discover -s tests/thermal_processing -v` from the checkout root. It uses synthetic payloads and tests temperature CSVs, pose matching, the dashboard processing path and repeatability outputs. Inspect per-frame `status` and `error` fields when a directory run finishes. A folder command can finish even if individual images failed.
