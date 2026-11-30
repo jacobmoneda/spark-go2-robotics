@@ -49,11 +49,3 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip check
 ```
-
-On Windows use `.venv\Scripts\Activate.ps1`. Start the CLI and dashboard from this directory. See [Thermal processing](../thermal_processing/README.md) for data layout, fixture generation and commands.
-
-## Offline installations
-
-- **Navigation** Export the reference host’s installed package/version list and preserve the image or approved Ubuntu and Foxy package archives with the correct architecture and complete dependencies. Use a local APT mirror or a staged set of `.deb` packages. Keep the project overlay in source form and rebuild it on the target.
-- **D1** Retain the approved SDK revision and any prebuilt libraries and headers with their vendor terms and version information. Provide matching Linux packages or an image for the CMake toolchain. Rebuild from the preserved project source on the target.
-- **Thermal** On a connected machine matching the offline target’s OS, Python minor version and CPU, run `python -m pip download --only-binary=:all: -r requirements.txt -d /path/to/wheelhouse`. Transfer the wheelhouse through approved storage, then install in the target venv using `python -m pip install --no-index --find-links /path/to/wheelhouse -r requirements.txt`. Record `python -m pip freeze` after validation. Keep the wheelhouse outside source control.
